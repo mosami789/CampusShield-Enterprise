@@ -1,0 +1,159 @@
+
+!
+! Last configuration change at 19:30:38 UTC Sun Aug 2 2026
+!
+version 15.2
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+service compress-config
+!
+hostname HQ-DS-SW-4
+!
+boot-start-marker
+boot-end-marker
+!
+!
+!
+no aaa new-model
+!
+!
+!
+!
+!
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+spanning-tree vlan 50,60,99 priority 28672
+spanning-tree vlan 70,80 priority 24576
+!
+vlan internal allocation policy ascending
+!
+! 
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+interface Port-channel1
+ no shutdown
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 90
+ switchport mode trunk
+!
+interface Ethernet0/0
+ no shutdown
+ no switchport
+ ip address 10.1.0.22 255.255.255.252
+ ip ospf network point-to-point
+!
+interface Ethernet0/1
+ no shutdown
+ no switchport
+ ip address 10.1.0.38 255.255.255.252
+ ip ospf network point-to-point
+!
+interface Ethernet0/2
+ no shutdown
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 90
+ switchport mode trunk
+ spanning-tree guard root
+!
+interface Ethernet0/3
+ no shutdown
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 90
+ switchport mode trunk
+ spanning-tree guard root
+!
+interface Ethernet1/0
+ no shutdown
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 90
+ switchport mode trunk
+ spanning-tree guard root
+!
+interface Ethernet1/1
+ no shutdown
+!
+interface Ethernet1/2
+ no shutdown
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 90
+ switchport mode trunk
+ channel-group 1 mode desirable
+!
+interface Ethernet1/3
+ no shutdown
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 90
+ switchport mode trunk
+ channel-group 1 mode desirable
+!
+interface Vlan50
+ no shutdown
+ ip address 172.16.50.3 255.255.255.0
+ ip ospf network point-to-point
+ vrrp 1 ip 172.16.50.1
+!
+interface Vlan60
+ no shutdown
+ ip address 172.16.60.3 255.255.255.0
+ ip ospf network point-to-point
+ vrrp 1 ip 172.16.60.1
+!
+interface Vlan70
+ no shutdown
+ ip address 172.16.70.3 255.255.255.0
+ ip ospf network point-to-point
+ vrrp 1 ip 172.16.70.1
+ vrrp 1 priority 150
+!
+interface Vlan80
+ no shutdown
+ ip address 172.16.80.3 255.255.255.0
+ ip ospf network point-to-point
+ vrrp 1 ip 172.16.80.1
+ vrrp 1 priority 150
+!
+router ospf 1
+ router-id 0.0.0.7
+ network 10.1.0.0 0.0.255.255 area 0
+ network 172.16.0.0 0.0.255.255 area 0
+!
+ip forward-protocol nd
+!
+!
+no ip http server
+no ip http secure-server
+!
+!
+!
+!
+!
+control-plane
+!
+!
+line con 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ login
+!
+!
+end

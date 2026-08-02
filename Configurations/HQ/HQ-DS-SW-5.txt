@@ -1,0 +1,111 @@
+
+!
+! Last configuration change at 22:10:10 UTC Sun Aug 2 2026
+!
+version 15.2
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+service compress-config
+!
+hostname HQ-ACC-SW-5
+!
+boot-start-marker
+boot-end-marker
+!
+!
+!
+no aaa new-model
+!
+!
+!
+!
+!
+ip arp inspection vlan 50,60,70,80
+!
+!
+!
+ip dhcp snooping vlan 50,60,70,80
+no ip dhcp snooping information option
+ip dhcp snooping
+ip cef
+no ipv6 cef
+!
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+!
+vlan internal allocation policy ascending
+!
+! 
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+interface Ethernet0/0
+ no shutdown
+ switchport trunk native vlan 90
+ ip arp inspection trust
+ ip dhcp snooping trust
+!
+interface Ethernet0/1
+ no shutdown
+ switchport trunk native vlan 90
+ ip arp inspection trust
+ ip dhcp snooping trust
+!
+interface Ethernet0/2
+ no shutdown
+ switchport access vlan 60
+ switchport mode access
+ switchport port-security violation restrict
+ switchport port-security mac-address sticky
+ switchport port-security
+ spanning-tree portfast edge
+ spanning-tree bpduguard enable
+ ip verify source
+ ip dhcp snooping limit rate 5
+!
+interface Ethernet0/3
+ no shutdown
+ switchport access vlan 70
+ switchport mode access
+ switchport port-security violation restrict
+ switchport port-security mac-address sticky
+ switchport port-security mac-address sticky 0050.7966.6846
+ switchport port-security
+ spanning-tree portfast edge
+ spanning-tree bpduguard enable
+ ip verify source
+ ip dhcp snooping limit rate 5
+!
+ip forward-protocol nd
+!
+!
+no ip http server
+no ip http secure-server
+!
+!
+!
+!
+!
+control-plane
+!
+!
+line con 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ login
+!
+!
+end

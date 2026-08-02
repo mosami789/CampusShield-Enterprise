@@ -1,0 +1,164 @@
+
+!
+! Last configuration change at 13:53:33 UTC Sun Aug 2 2026
+upgrade fpd auto
+version 15.2
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname HQ-Router
+!
+boot-start-marker
+boot-end-marker
+!
+!
+!
+no aaa new-model
+!
+!
+!
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+multilink bundle-name authenticated
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+redundancy
+!
+!
+! 
+!
+crypto isakmp policy 10
+ encr aes
+ authentication pre-share
+ group 2
+crypto isakmp key Cisco123 address 192.168.4.151  
+!
+!
+crypto ipsec transform-set GRE-SET esp-aes esp-sha-hmac 
+ mode transport
+!
+!
+!
+crypto map VPN-MAP 10 ipsec-isakmp 
+ set peer 192.168.4.151
+ set transform-set GRE-SET 
+ match address 100
+!
+!
+!
+!
+!
+!
+interface Tunnel1
+ ip address 192.168.150.1 255.255.255.252
+ tunnel source FastEthernet2/0
+ tunnel destination 192.168.4.151
+!
+interface FastEthernet0/0
+ ip address 10.1.0.1 255.255.255.252
+ ip nat inside
+ ip virtual-reassembly in
+ ip ospf network point-to-point
+ duplex full
+!
+interface FastEthernet1/0
+ ip address 10.1.0.5 255.255.255.252
+ ip nat inside
+ ip virtual-reassembly in
+ ip ospf network point-to-point
+ duplex full
+!
+interface FastEthernet2/0
+ ip address 192.168.4.150 255.255.255.0
+ ip nat outside
+ ip virtual-reassembly in
+ duplex full
+ crypto map VPN-MAP
+!
+interface FastEthernet3/0
+ no ip address
+ shutdown
+ duplex half
+!
+interface FastEthernet4/0
+ no ip address
+ shutdown
+ duplex half
+!
+interface FastEthernet5/0
+ no ip address
+ shutdown
+ duplex half
+!
+interface FastEthernet6/0
+ no ip address
+ shutdown
+ duplex half
+!
+!
+router eigrp 100
+ network 192.168.150.0 0.0.0.3
+ redistribute ospf 1 metric 10000 100 255 1 1500 route-map OSPF_TO_EIGRP
+!
+router ospf 1
+ router-id 0.0.0.5
+ redistribute eigrp 100 subnets
+ network 10.1.0.0 0.0.255.255 area 0
+ default-information originate always
+!
+ip forward-protocol nd
+no ip http server
+no ip http secure-server
+!
+!
+ip nat inside source list 1 interface FastEthernet2/0 overload
+ip route 0.0.0.0 0.0.0.0 192.168.4.2
+!
+!
+ip prefix-list Branch_LAN seq 5 permit 172.16.0.0/16
+!
+ip prefix-list HQ_LAN seq 5 permit 172.16.0.0/16
+ip prefix-list HQ_LAN seq 10 permit 10.0.0.0/16
+access-list 1 permit any
+access-list 100 permit gre host 192.168.4.150 host 192.168.4.151
+!
+route-map OSPF_TO_EIGRP permit 10
+ match ip address prefix-list HQ-LAN
+!
+!
+!
+control-plane
+!
+!
+!
+mgcp profile default
+!
+!
+!
+gatekeeper
+ shutdown
+!
+!
+line con 0
+ stopbits 1
+line aux 0
+ stopbits 1
+line vty 0 4
+ login
+ transport input all
+!
+!
+end
