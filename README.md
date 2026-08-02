@@ -2,7 +2,7 @@
 
 # 🛡️ CampusShield Enterprise
 
-![CampusShield Enterprise](images/banner.png)
+![CampusShield Enterprise](Images/banner.png)
 
 A complete enterprise campus network designed to simulate a real-world corporate infrastructure using Cisco Enterprise technologies. The project demonstrates hierarchical campus design, dynamic routing, secure site-to-site connectivity, redundancy, and multiple network security mechanisms.
 
@@ -135,7 +135,7 @@ The Branch maintains independent routing while securely exchanging routes with t
 
 The following topology illustrates the complete enterprise infrastructure.
 
-![Network Topology](images/network-topology.png)
+![Network Topology](Images/network-topology.png)
 
 The topology demonstrates:
 
